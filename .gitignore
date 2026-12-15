@@ -3,3 +3,6 @@ exports/*
 !exports/.gitkeep
 __pycache__/
 *.pyc
+setup_result.txt
+run_result.txt
+run_once.bat
