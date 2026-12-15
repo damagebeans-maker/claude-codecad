@@ -5,6 +5,7 @@
 
     python parts/tray.py
     python parts/tray.py --width 120 --depth 80 --height 30
+    python parts/tray.py --show   # VS Code のビューアに表示
 """
 
 import argparse
@@ -77,6 +78,7 @@ def main():
     p.add_argument("--wall", type=float, default=2.0)
     p.add_argument("--floor", type=float, default=2.0)
     p.add_argument("--corner-r", type=float, default=3.0)
+    p.add_argument("--show", action="store_true", help="VS Code の OCP CAD Viewer に表示する")
     p.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "exports")
     args = p.parse_args()
 
@@ -92,13 +94,11 @@ def main():
     print(f"体積: {part.volume / 1000:.2f} cm3")
     print(f"出力: {args.out / stem}.stl / .step")
 
-    # VS Code の OCP CAD Viewer が開いていれば表示する(なければ何もしない)
-    try:
+    # --show のときだけ VS Code の OCP CAD Viewer に表示する
+    if args.show:
         from ocp_vscode import show
 
         show(part)
-    except Exception:
-        pass
 
 
 if __name__ == "__main__":
